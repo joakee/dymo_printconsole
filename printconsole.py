@@ -11,14 +11,11 @@ import atexit
 import os
 import readline
 
-
 def main():
     hist = os.path.expanduser('~/.label_history')
-    try:    readline.read_history_file(hist)
+    try:   readline.read_history_file(hist)
     except FileNotFoundError: pass
     atexit.register(readline.write_history_file, hist)
-
-
 
     dpi, mm_per_inch = 300, 25.4
     dimensions = [36, 89]    # height * width\
@@ -30,9 +27,8 @@ def main():
 
     while True:
         prompt = input("> ")
+        if not prompt.strip(): continue
         print_label(create_label(prompt, dimensions_px[0], dimensions_px[1]))
-
-
 
 
 def create_label(text, wdth, hght):
