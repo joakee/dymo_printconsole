@@ -27,14 +27,19 @@ def main():
 
 def create_label(text, wdth, hght):
     margin, max_size = 50, 100 
+    box_w, box_h =  wdth - 2 * margin, hght - 2 * margin
     font_path = '/usr/share/fonts/MapleMono-NF-CN/MapleMono-NF-CN-Medium.ttf'
     font = Font(path=font_path, size=0, color=Color('black'))
 
+
+    # calculate "appropriate" font size 
     with Image() as tb:
         library.MagickSetSize(tb.wand, wdth, hght)
-        tb.font = font
+        tb.font = Font(path=font_path, size=0)
         tb.read(filename='caption:' + text)
-        return float(tb.metadata['caption:pointsize'])
+        size = min(float(tb.metadata['caption:pointsize']), max_size)
+
+    font = Font(path=font_path, size=size, color=Color('black'))
     
     with Image(width=wdth, height=hght) as pdf:
         pdf.format, pdf.resolution, pdf.units =  (
@@ -43,7 +48,7 @@ def create_label(text, wdth, hght):
         pdf.caption(
             text,
             left=margin, top=margin,
-            width=wdth - 2 * margin, height=hght - 2 * margin,
+            width=box_w, height=box_h,
             font=font,
             gravity='center'
         )
