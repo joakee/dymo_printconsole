@@ -1,8 +1,11 @@
+#!/usr/bin/env python3
+
 from wand.color import Color
 from wand.drawing import Drawing
 from wand.image import Image
 from wand.font import Font
 import time
+import subprocess
 
 def main():
     dpi, mm_per_inch = 300, 25.4
@@ -15,7 +18,7 @@ def main():
 
     while True:
         prompt = input("> ")
-        create_label(prompt, dimensions_px[0], dimensions_px[1])
+        print_label(create_label(prompt, dimensions_px[0], dimensions_px[1]))
 
 
 def create_label(text, wdth, hght):
@@ -32,7 +35,7 @@ def create_label(text, wdth, hght):
     return outname
 
 
-# def print_label():
-
+def print_label(filename):
+    subprocess.run(['lp', '-d', 'DYMO-LabelWriter-450', filename])
 
 main();
