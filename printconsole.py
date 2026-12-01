@@ -4,8 +4,10 @@ from wand.color import Color
 from wand.drawing import Drawing
 from wand.image import Image
 from wand.font import Font
+from wand.api import library
 import time
 import subprocess
+
 
 def main():
     dpi, mm_per_inch = 300, 25.4
@@ -21,18 +23,27 @@ def main():
         print_label(create_label(prompt, dimensions_px[0], dimensions_px[1]))
 
 
+
+
 def create_label(text, wdth, hght):
+    margin, max_size = 50, 100 
+    font_path = '/usr/share/fonts/MapleMono-NF-CN/MapleMono-NF-CN-Medium.ttf'
+    font = Font(path=font_path, size=0, color=Color('black'))
+
+    with Image() as tb:
+        library.MagickSetSize(tb.wand, wdth, hght)
+        tb.font = font
+        tb.read(filename='caption:' + text)
+        return float(tb.metadata['caption:pointsize'])
+    
     with Image(width=wdth, height=hght) as pdf:
         pdf.format, pdf.resolution, pdf.units =  (
-            'pdf', 
-             (300, 300), 
-            'pixelsperinch'
+            'pdf', (300, 300), 'pixelsperinch'
         )
-
-        font = Font(path='Maple Mono NF', size=72, color=Color('black'))
-
         pdf.caption(
             text,
+            left=margin, top=margin,
+            width=wdth - 2 * margin, height=hght - 2 * margin,
             font=font,
             gravity='center'
         )
@@ -42,8 +53,8 @@ def create_label(text, wdth, hght):
 
 
 def print_label(filename):
-    subprocess.run(['lp', '-d',
-                  'DYMO-LabelWriter-450', 
+    subprocess.run(['lp', 
+                  '-d', 'DYMO-LabelWriter-450', 
                   '-o', 'PageSize=w102h252.1',
                   filename]
     )
