@@ -23,8 +23,14 @@ def main():
 
 def create_label(text, wdth, hght):
     with Image(width=wdth, height=hght) as pdf:
-        pdf.format = 'pdf'
-        font = Font(path='Maple Mono', size=48, color=Color('black'))
+        pdf.format, pdf.resolution, pdf.units =  (
+            'pdf', 
+             (300, 300), 
+            'pixelsperinch'
+        )
+
+        font = Font(path='Maple Mono NF', size=72, color=Color('black'))
+
         pdf.caption(
             text,
             font=font,
@@ -36,6 +42,10 @@ def create_label(text, wdth, hght):
 
 
 def print_label(filename):
-    subprocess.run(['lp', '-d', 'DYMO-LabelWriter-450', filename])
+    subprocess.run(['lp', '-d',
+                  'DYMO-LabelWriter-450', 
+                  '-o', 'PageSize=w102h252.1',
+                  filename]
+    )
 
 main();
