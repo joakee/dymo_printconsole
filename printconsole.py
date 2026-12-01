@@ -7,9 +7,19 @@ from wand.font import Font
 from wand.api import library
 import time
 import subprocess
+import atexit 
+import os
+import readline
 
 
 def main():
+    hist = os.path.expanduser('~/.label_history')
+    try:    readline.read_history_file(hist)
+    except FileNotFoundError: pass
+    atexit.register(readline.write_history_file, hist)
+
+
+
     dpi, mm_per_inch = 300, 25.4
     dimensions = [36, 89]    # height * width\
     
@@ -34,7 +44,7 @@ def create_label(text, wdth, hght):
 
     # calculate "appropriate" font size 
     with Image() as tb:
-        library.MagickSetSize(tb.wand, wdth, hght)
+        library.MagickSetSize(tb.wand, box_w, box_h)
         tb.font = Font(path=font_path, size=0)
         tb.read(filename='caption:' + text)
         size = min(float(tb.metadata['caption:pointsize']), max_size)
