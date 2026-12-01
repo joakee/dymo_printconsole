@@ -4,8 +4,6 @@ from wand.image import Image
 from wand.font import Font
 import time
 
-
-
 def main():
     dpi, mm_per_inch = 300, 25.4
     dimensions = [36, 89]    # height * width\
@@ -17,7 +15,6 @@ def main():
 
     while True:
         prompt = input("> ")
-
         create_label(prompt, dimensions_px[0], dimensions_px[1])
 
 
@@ -32,22 +29,10 @@ def create_label(text, wdth, hght):
         )
         outname = f'output_{int(time.time())}.pdf'
         pdf.save(filename=outname)
+    return outname
 
 
-        # with Image(
-        #     width = wdth, 
-        #     height = hght, 
-        #     background=Color('white')
-        # ) as page:
-        #     with Drawing as draw:
-        #         draw.font_family = "Maple Mono"
-        #         draw.font_size   = 48
-        #         draw.fill_color  = Color('black')
+# def print_label():
 
-        #         draw.text((100, 150, 'hello world'));
-            
-    
-
-#def dispatch():
 
 main();
