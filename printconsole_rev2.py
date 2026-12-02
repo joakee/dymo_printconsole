@@ -41,7 +41,7 @@ def create_label(text, dimensions, font):
     
     label.drawCentredString(
         dimensions[0]/2,
-        dimensions[1]/2 - (ascent + descent),
+        dimensions[1]/2 - (ascent + descent) / 2,
         text
     )
     
