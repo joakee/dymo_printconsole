@@ -13,8 +13,10 @@ import subprocess
 import atexit 
 import os
 import readline
+import glob
 
 WIDTH, HEIGHT = 89, 36      # dymo 99012 label dimensions
+KEEP_OUTPUTS  = False
 
 def main():
     pdfmetrics.registerFont(TTFont('Maple', '/usr/share/fonts/MapleMono-NF-CN/MapleMono-NF-CN-Medium.ttf'))
@@ -26,9 +28,20 @@ def main():
     dimensions = (WIDTH * mm, HEIGHT * mm) 
     
     while True:
-        prompt = input("> ")
-        if not prompt.strip(): continue
-        print_label(create_label(prompt, dimensions, font))
+        try:
+            prompt = input("> ")
+            if not prompt.strip(): continue
+            print_label(create_label(prompt, dimensions, font))
+        except KeyboardInterrupt:
+            if KEEP_OUTPUTS: 
+                print("\nExiting...")
+                break
+            else:
+                print("\nCleaning output files...")
+                for file in glob.glob('output*.pdf'): os.remove(file)
+                print("Exiting...")
+                break
+        
 
 
 def create_label(text, dimensions, font):
