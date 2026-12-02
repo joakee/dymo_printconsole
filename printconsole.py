@@ -50,7 +50,7 @@ def create_label(text, dimensions, font):
     margin = 4 * mm
     width, height = dimensions
     boxw, boxh = width - 2*margin, height - 2*margin 
-    outname = f'output_{int(time.time())}.pdf'
+    outname = f'output_{int(time.time_ns())}.pdf'
 
     style = ParagraphStyle(
         'label',
