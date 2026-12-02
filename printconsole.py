@@ -32,7 +32,8 @@ def main():
             prompt = input("> ")
             if not prompt.strip(): continue
             print_label(create_label(prompt, dimensions, font))
-        except KeyboardInterrupt:
+            
+        except (KeyboardInterrupt, EOFError) as exit_signal:
             if KEEP_OUTPUTS: 
                 print("\nExiting...")
                 break
